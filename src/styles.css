@@ -1,1 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+      background-color: #f5f6f8;
+    }
+    .card-custom {
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .card-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    .load-btn {
+      background: #ff6b6b !important;
+      color: white !important;
+      font-weight: 600 !important;
+    }

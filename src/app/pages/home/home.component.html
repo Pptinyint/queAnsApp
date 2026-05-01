@@ -1,0 +1,88 @@
+
+<div class="container mt-4">
+
+  <router-outlet />
+  <!-- Filters -->
+  <div class="row mb-4">
+    <div class="col-md-4">
+     
+      <select class="form-select" (ngModelChange)="onLangaugeChange($event)" [(ngModel)]="selectedLang">
+        <option [value]="0">Select language </option>
+           @for (item of langaugeList(); track $index) {
+                 <option [value]="item.langugeId">{{item.lagugename}}</option>
+           }
+      </select>    
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" [disabled]="!getLagungetopic$"  (change)="onTopicChange()"  [(ngModel)]="selectedTopic">
+        <option [value]="0">Select Topic</option>
+        @if(getLagungetopic$ | async; as topics){
+        @for (topic of topics; track topic.lagufeTopicId) {
+        <option [value]="topic.lagufeTopicId">{{topic.topicname}}</option>
+        }
+    }@else {
+             <option disabled>Loading topics...</option>
+
+    }
+  
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+
+    <!-- LEFT SIDE -->
+    <div class="col-md-8">
+      
+        @for (question of GetQustionByTopicId() | slice:0:displayLimit(); track question.qustionId) {
+        <div class="card card-custom mb-3 p-3">
+            <app-question-card [question]="question"></app-question-card>
+        </div>
+        
+      }@empty {
+          <div class="card card-custom mb-3 p-3 text-center">{{errorMessage()}}</div>
+      }
+ 
+      @if(GetQustionByTopicId() && GetQustionByTopicId()!.length > displayLimit()){
+          <button class="btn load-btn w-100" (click)="loadMore()">Load More Questions</button>
+      }
+   
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-md-4">
+
+      <!-- Question Count -->
+      <div class="card p-3 mb-3">
+        <h6 class="fw-bold">Question Count</h6>
+        <div class="bg-light p-2 mb-2">React (50)</div>
+        <div class="bg-light p-2">Javascript (70)</div>
+      </div>
+
+      <!-- Top Categories -->
+      <div class="card p-3">
+        <h6 class="text-danger fw-bold">Top Categories</h6>
+
+        <div class="d-flex align-items-center mb-2">
+          <img src="https://via.placeholder.com/40" class="rounded-circle me-2">
+          <div>
+            <b>admin</b><br>
+            <small>12 Points</small>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center">
+          <img src="https://via.placeholder.com/40" class="rounded-circle me-2">
+          <div>
+            <b>vbey</b><br>
+            <small>10 Points</small>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
