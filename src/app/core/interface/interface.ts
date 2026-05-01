@@ -18,13 +18,13 @@ export interface ITopic {
 }
 
 export interface IQuestion {
-  qustionId: number;       // Primary Key
-  langugeTopicId: number;  // Foreign Key from Topic table
-  qustion: string;         // Question text ()
-  anser: string;           // Answer text ()
-  isPhotos: number;        // 0 for No, 1 for Yes
-  caretdate: string | Date; // API se string aati hai, baad mein Date mein convert ho sakti hai
-  isdelete: number;        // Soft delete flag (0 or 1)
+  qustionId: number;    
+  langugeTopicId: number;  
+  qustion: string;       
+  anser: string;      
+  isPhotos: number;       
+  caretdate: string | Date; 
+  isdelete: number;       
 }
 
 export interface IApiResponse<T> {

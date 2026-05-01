@@ -57,14 +57,14 @@ onLangaugeChange(id: any) {
   this.displayLimit.set(3);  // Reset limit
 
   if (langId !== 0) {
-    // 1. Topics load karo (Purana logic)
+
     this.getLagungetopic$ = this.aminService.GetTopicsByLanguageId(langId).pipe(
       map((res: IApiResponse<ITopic[]>) => res.Data)
     );
 
-    // 2. Language ke saare questions load karo (Naya logic)
+
     this.aminService.getQuestionsByLanguageId(langId).subscribe({
-      next: (res: any) => { // Interface IQuestion[] use karein
+      next: (res: any) => { 
         if (res.Result) {
           this.GetQustionByTopicId.set(res.Data);
           if (res.Data.length === 0) {
@@ -74,7 +74,7 @@ onLangaugeChange(id: any) {
       }
     });
   } else {
-    // Agar "Select Language" choose kiya toh sab clear kar do
+
     this.GetQustionByTopicId.set([]);
     this.getLagungetopic$ = undefined;
   }
@@ -98,29 +98,6 @@ this.errorMessage.set("Error loading questions.");
   })
   
 }
-
-// getQustionBuLanguge(id:number) {
-
-//   const topicId = this.selectedTopic(); 
-//   this.displayLimit.set(3);
-
-// this.aminService.getQuestionsByLanguageId(id).subscribe({
-//     next:(res:IApiResponse<ILangauge[]>)=>{
-//       if(res.Result){
-//         this.GetQustionByTopicId.set(res.Data)
-//         if(res.Data.length === 0){
-//           this.errorMessage.set(res.Message || "ddd")
-//         }
-//       }else{
-//  this.GetQustionByTopicId.set([])
-// this.errorMessage.set("Error loading questions.");
-//       }
-//     }
-//   })
-  
-// }
-
-
 
 
 loadMore() {
